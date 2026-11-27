@@ -1,6 +1,6 @@
 # Erdős #64 for Minimum Degree ≥ 4 and Diameter ≤ 3 (Lean 4)
 
-Independent audit and complete Lean 4 formalization of Murat Can Temeller's October 2026 partial result on **Erdős Problem #64** (the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64)):
+A complete, machine-checked Lean 4 formalization of Murat Can Temeller's October 2026 partial result on **Erdős Problem #64** (the [Erdős–Gyárfás conjecture](https://www.erdosproblems.com/64)):
 
 > **Theorem.** Every finite simple graph $G$ with minimum degree $\delta(G) \ge 4$ and diameter at most $3$ contains a simple cycle of length $4$ or $8$, and therefore contains a cycle of length $2^k$ for some $k \ge 2$.
 
@@ -36,7 +36,7 @@ theorem Erdos64Diam3.erdos_64_of_minDegree_ge_four_connected_diam_le_three
 ```
 
 ### Formalization Note on Mathlib's `SimpleGraph.diam`
-In Mathlib, `G.diam := G.ediam.toNat` evaluates to `0` on disconnected graphs (where `G.ediam = ⊤`). Therefore the mathematically faithful hypothesis "diameter at most 3" is stated as `G.ediam ≤ 3` (equivalently `G.Connected ∧ G.diam ≤ 3`, or `∀ u v, G.edist u v ≤ 3`). For empty vertex types `V`, `G.minDegree = 0 < 4`, so `hmin` is vacuously satisfied.
+In Mathlib, `G.diam := G.ediam.toNat` evaluates to `0` on disconnected graphs (where `G.ediam = ⊤`). Therefore the mathematically faithful hypothesis "diameter at most 3" is stated as `G.ediam ≤ 3` (equivalently `G.Connected ∧ G.diam ≤ 3`, or `∀ u v, G.edist u v ≤ 3`). For an empty vertex type `V`, `G.minDegree = 0 < 4`, so `hmin` cannot hold and the theorems are vacuously true.
 
 ## Verification & Axioms
 
@@ -51,7 +51,13 @@ lake build
 
 ## Provenance & Credits
 * **Mathematical proof:** Murat Can Temeller (`murican` / `@zey9310`, with Claude Opus 5.5), posted 2026-10-02 as `proof-claim-383` on [erdosproblems.com/forum/thread/64/proof-claims](https://www.erdosproblems.com/forum/thread/64/proof-claims) ([zey9310/zey9310-math#1](https://github.com/zey9310/zey9310-math/issues/1)).
-* **Independent audit & Lean 4 formalization:** `verifex` (2026-11-27).
+* **Lean 4 formalization:** David Goldstick ([ORCID 0009-0000-3722-2887](https://orcid.org/0009-0000-3722-2887)), 2026-11-27.
+
+### AI use
+Temeller's proof claim states that the theorem, proof and computations were produced with Claude Opus 5.5 (Anthropic). This formalization was produced with the AI coding agent `verifex` (Antigravity CLI, Gemini 4 Neon) under the direction of David Goldstick, who is responsible for it. The Lean kernel checks the proof; whether the Lean statements match the intended theorem can be reviewed in `Erdos64Diam3.lean`.
+
+## How to cite
+Goldstick, D. (2026). *Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, diam ≤ 3)*. Zenodo. https://doi.org/10.5281/zenodo.24603414 (all versions). See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 Apache-2.0. See [LICENSE](LICENSE).

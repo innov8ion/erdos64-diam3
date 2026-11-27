@@ -1,0 +1,51 @@
+{
+  "upload_type": "software",
+  "title": "Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, diam ≤ 3)",
+  "creators": [
+    {
+      "name": "Goldstick, David",
+      "orcid": "0009-0000-3722-2887"
+    }
+  ],
+  "description": "<p>A machine-checked Lean 4 formalization of a partial result on <a href=\"https://www.erdosproblems.com/64\">Erdős Problem #64</a> (the Erdős&ndash;Gy&aacute;rf&aacute;s conjecture), proved by Murat Can Temeller in October 2026 (<a href=\"https://github.com/zey9310/zey9310-math/issues/1\">zey9310/zey9310-math#1</a>; erdosproblems.com proof claim 383):</p>\n<p><strong>Theorem.</strong> Every finite simple graph with minimum degree at least 4 and diameter at most 3 contains a cycle of length 4 or 8, and hence a cycle whose length is a power of 2.</p>\n<p>This extends Carr's theorem for diameter 2 (<a href=\"https://arxiv.org/abs/2508.19302\">arXiv:2508.19302</a>). Temeller's proof claim states that the proof had not yet been verified by an independent human expert; this formalization checks it by machine.</p>\n<p><strong>Verification.</strong> The proof builds with Lean v4.36.0 and Mathlib (commit fc4f59e5) with no sorry, no native_decide and no custom axioms. A build-time check confirms that the five main theorems depend only on propext, Classical.choice and Quot.sound. The diameter hypothesis is stated as G.ediam &le; 3 (equivalently, G connected and G.diam &le; 3), because Mathlib's G.diam is 0 for disconnected graphs.</p>\n<p><strong>Credit and AI use.</strong> The mathematical proof is Temeller's; his proof claim states that it was produced with Claude Opus 5.5 (Anthropic). This formalization was produced with the AI coding agent verifex (Antigravity CLI, Gemini 4 Neon) under the direction of David Goldstick, who is responsible for this record.</p>",
+  "notes": "To cite all versions of this software, use the concept DOI 10.5281/zenodo.24603414.",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Erdős problems",
+    "Erdős–Gyárfás conjecture",
+    "graph theory",
+    "cycles",
+    "Mathlib"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/zey9310/zey9310-math/issues/1",
+      "resource_type": "publication-other"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2508.19302",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "requires",
+      "identifier": "https://github.com/leanprover-community/mathlib4",
+      "resource_type": "software"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://www.erdosproblems.com/64",
+      "resource_type": "other"
+    }
+  ],
+  "references": [
+    "Temeller, M. C. (2026). Partial result on Erdős #64: graphs of diameter ≤ 3 and minimum degree ≥ 4 contain a 4-cycle or an 8-cycle. GitHub issue zey9310/zey9310-math#1, 2 October 2026; erdosproblems.com proof claim 383. https://github.com/zey9310/zey9310-math/issues/1",
+    "Carr, A. (2025). Cycles of Length 4 or 8 in Graphs with Diameter 2 and Minimum Degree at Least 3. arXiv:2508.19302. https://arxiv.org/abs/2508.19302",
+    "Bloom, T. F. Erdős Problem #64. Erdős Problems database. https://www.erdosproblems.com/64 (accessed 27 November 2026)",
+    "The mathlib Community (2020). The Lean mathematical library. In Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367–381. https://doi.org/10.1145/3372885.3373824"
+  ]
+}

@@ -6,7 +6,8 @@ authors:
   - family-names: "Goldstick"
     given-names: "David"
     orcid: "https://orcid.org/0009-0000-3722-2887"
+doi: "10.5281/zenodo.24603414"
 repository-code: "https://github.com/innov8ion/erdos64-diam3"
 license: Apache-2.0
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-11-27"
