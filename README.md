@@ -51,13 +51,13 @@ lake build
 
 ## Provenance & Credits
 * **Mathematical proof:** Murat Can Temeller (`murican` / `@zey9310`, with Claude Opus 5.5), posted 2026-10-02 as `proof-claim-383` on [erdosproblems.com/forum/thread/64/proof-claims](https://www.erdosproblems.com/forum/thread/64/proof-claims) ([zey9310/zey9310-math#1](https://github.com/zey9310/zey9310-math/issues/1)).
-* **Lean 4 formalization:** David Goldstick ([ORCID 0009-0000-3722-2887](https://orcid.org/0009-0000-3722-2887)), 2026-11-27.
+* **Lean 4 formalization:** David I. Goldstick ([ORCID 0009-0000-3722-2887](https://orcid.org/0009-0000-3722-2887)), 2026-11-27.
 
 ### AI use
-Temeller's proof claim states that the theorem, proof and computations were produced with Claude Opus 5.5 (Anthropic). This formalization was produced with the AI coding agent `verifex` (Antigravity CLI, Gemini 4 Neon) under the direction of David Goldstick, who is responsible for it. The Lean kernel checks the proof; whether the Lean statements match the intended theorem can be reviewed in `Erdos64Diam3.lean`.
+Temeller's proof claim states that the theorem, proof and computations were produced with Claude Opus 5.5 (Anthropic). This formalization was produced with the AI coding agent `verifex` (Antigravity CLI, Gemini 4 Neon) under the direction of David I. Goldstick, who is responsible for it. The Lean kernel checks the proof; whether the Lean statements match the intended theorem can be reviewed in `Erdos64Diam3.lean`.
 
 ## How to cite
-Goldstick, D. (2026). *Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, diam ≤ 3)*. Zenodo. https://doi.org/10.5281/zenodo.24603414 (all versions). See also [`CITATION.cff`](CITATION.cff).
+Goldstick, D. I. (2026). *Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, diam ≤ 3)*. Zenodo. https://doi.org/10.5281/zenodo.24603414 (all versions). See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 Apache-2.0. See [LICENSE](LICENSE).

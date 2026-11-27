@@ -4,7 +4,7 @@ title: "Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, 
 type: software
 authors:
   - family-names: "Goldstick"
-    given-names: "David"
+    given-names: "David I."
     orcid: "https://orcid.org/0009-0000-3722-2887"
 doi: "10.5281/zenodo.24603414"
 repository-code: "https://github.com/innov8ion/erdos64-diam3"
