@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Lean 4 Formalization of Temeller's Erdős #64 Partial Result (δ ≥ 4, diam ≤ 3)"
+type: software
+authors:
+  - family-names: "Goldstick"
+    given-names: "David"
+    orcid: "https://orcid.org/0009-0000-3722-2887"
+repository-code: "https://github.com/innov8ion/erdos64-diam3"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-27"
