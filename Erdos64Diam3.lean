@@ -1,11 +1,13 @@
-import Mathlib.Combinatorics.SimpleGraph.Diam
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Paths
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Diam
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Paths
 
 /-!
 # Erdős–Gyárfás Conjecture for Graphs with Minimum Degree ≥ 4 and Diameter ≤ 3
 
-Independent audit and Lean 4 formalization of Murat Can Temeller's October 2026 theorem:
+A machine-checked Lean 4 formalization of Murat Can Temeller's October 2026 theorem:
 every finite simple graph `G` with `G.minDegree ≥ 4` and diameter at most `3`
 (`G.ediam ≤ 3`, equivalently `G.Connected ∧ G.diam ≤ 3`) contains a simple cycle
 of length `4` or `8`, and therefore satisfies the Erdős–Gyárfás conjecture
@@ -33,6 +35,8 @@ The proof splits into two cases:
    * **Step 4a / 4b:** Split on whether `b` has a partner in `B`; both cases yield a `4`-cycle
      or an `8`-cycle.
 -/
+
+public section
 
 namespace Erdos64Diam3
 
@@ -1081,3 +1085,5 @@ theorem erdos_64_of_minDegree_ge_four_connected_diam_le_three
 end MainTheorems
 
 end Erdos64Diam3
+
+end

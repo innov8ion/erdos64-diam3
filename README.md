@@ -49,6 +49,10 @@ lake build
 
 `AxiomCheck.lean` is part of `defaultTargets` and uses `#guard_msgs` to assert at build time that all five theorems depend strictly on `[propext, Classical.choice, Quot.sound]`. The project contains zero `sorry`, zero `native_decide`, and zero custom axioms.
 
+## Statement file and Comparator
+
+`Challenge.lean` restates the five theorems using only Mathlib definitions, with `sorry` in place of proofs. `comparator.json` tells Lean's Comparator to check that the proofs in `Erdos64Diam3.lean` prove exactly those statements using only `propext`, `Classical.choice` and `Quot.sound`. `formalization.yaml` records sources, authorship and AI use in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) format. The layout follows the [Palomar registry](https://palomar-registry.org/) template, and the GitHub Actions workflow runs the same checks (`scripts/verify-comparator.sh` needs Linux with `bubblewrap`).
+
 ## Provenance & Credits
 * **Mathematical proof:** Murat Can Temeller (`murican` / `@zey9310`, with Claude Opus 5.5), posted 2026-10-02 as `proof-claim-383` on [erdosproblems.com/forum/thread/64/proof-claims](https://www.erdosproblems.com/forum/thread/64/proof-claims) ([zey9310/zey9310-math#1](https://github.com/zey9310/zey9310-math/issues/1)).
 * **Lean 4 formalization:** David I. Goldstick ([ORCID 0009-0000-3722-2887](https://orcid.org/0009-0000-3722-2887)), 2026-11-27.

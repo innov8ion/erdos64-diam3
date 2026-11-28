@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #64 for minimum degree at least 4 and diameter at most 3"
+  description: >-
+    A Lean 4 formalization of Murat Can Temeller's October 2026 partial result on Erdős Problem
+    #64 (the Erdős–Gyárfás conjecture): every finite simple graph with minimum degree at least 4
+    and diameter at most 3 contains a cycle of length 4 or 8, and hence a cycle whose length is a
+    power of 2. Five compared theorems state the result with the diameter hypothesis written as
+    pairwise distances at most 3, as G.ediam ≤ 3, and as G.Connected with G.diam ≤ 3 (Mathlib's
+    G.diam is 0 for a disconnected graph), together with the Erdős–Gyárfás form of the
+    conclusion. The proof follows Temeller's argument: assuming no 4-cycle and no 8-cycle, two
+    vertices share at most one neighbour; if every edge lies in a triangle, triangle detours
+    around a fixed vertex force an 8-cycle, and otherwise an edge in no triangle is analysed
+    through bridges, a funnelling step and the short connections forced by the diameter bound,
+    which close a 4-cycle or an 8-cycle in every case.
+  authors:
+    - "David I. Goldstick"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "David I. Goldstick"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C12", "05C07"]
+
+sources:
+  - title: "Partial result on Erdős #64: graphs of diameter ≤ 3 and minimum degree ≥ 4 contain a 4-cycle or an 8-cycle"
+    authors:
+      - "Murat Can Temeller"
+    id: "https://github.com/zey9310/zey9310-math/issues/1"
+    type: "web post (GitHub issue; erdosproblems.com proof claim 383)"
+    location: "https://www.erdosproblems.com/forum/thread/64/proof-claims"
+    relationship: "formalizes"
+    note: >-
+      The theorem and proof are Temeller's, posted 2 October 2026. His proof claim states that the
+      theorem, proof and computations were produced with Claude Opus 5.5 (Anthropic) in a session
+      he directed, and that the proof had not yet been verified by an independent human expert.
+      This formalization follows his case analysis.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Cycles of Length 4 or 8 in Graphs with Diameter 2 and Minimum Degree at Least 3"
+    authors:
+      - "Avery Carr"
+    id: "arXiv:2508.19302"
+    type: "article"
+    location: "https://arxiv.org/abs/2508.19302"
+    relationship: "background"
+    note: "The diameter-2 theorem that Temeller's result extends to diameter 3."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #64"
+    authors:
+      - "Thomas F. Bloom"
+    id: "https://www.erdosproblems.com/64"
+    type: "web page"
+    location: "https://www.erdosproblems.com/64"
+    relationship: "background"
+    note: "Statement and status of the Erdős–Gyárfás conjecture."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes Temeller's theorem in full for finite simple graphs on a Fintype vertex type:
+    minimum degree at least 4 and diameter at most 3 imply a simple cycle (Mathlib's
+    Walk.IsCycle) of length 4 or 8, and therefore a cycle of length 2^k for some k ≥ 2. The
+    diameter hypothesis is stated in three equivalent forms. Nothing about the general
+    Erdős–Gyárfás conjecture (minimum degree 3, or larger diameter) is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        The coding agent verifex wrote the Lean proof from Temeller's informal proof, compiling
+        against Mathlib and iterating on errors.
+      cost:
+        wall_time: "about one day"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M4, 32 GB)"
+      prompting_notes: "Directed by David I. Goldstick, starting from Temeller's posted proof."
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Rebuilt the project from a clean checkout, audited the statements and repository
+        metadata, and ported the files to Lean's module system with this Challenge, Comparator
+        configuration and metadata for Palomar.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple M4, 32 GB)"
+      prompting_notes: "Directed by David I. Goldstick."
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was produced by AI coding agents under the direction of David I.
+    Goldstick, who is responsible for it. The Lean kernel checks the proof; the statements in
+    Challenge.lean use only Mathlib definitions and were reviewed against Temeller's statement.
+
+fidelity:
+  divergences: >-
+    None known in the mathematics. Formalization choices: "diameter at most 3" is stated as
+    G.ediam ≤ 3, as pairwise G.edist at most 3, or as G.Connected with G.diam ≤ 3, because
+    Mathlib's G.diam is 0 for disconnected graphs; for an empty vertex type Mathlib's minimum
+    degree is 0, so the theorems are vacuous there.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No independent human review yet. The proof is checked by Lean's kernel with only the
+    standard axioms; the Challenge statements were compared with Temeller's informal statement
+    and Mathlib's definitions of minDegree, edist, ediam, diam, Connected and Walk.IsCycle.
+
+alignment:
+  namespace: "Erdos64Diam3"
+  statements:
+    - source: "Temeller, main theorem (diameter as pairwise distance)"
+      lean: "Erdos64Diam3.exists_cycle_four_or_eight_of_edist_le_three"
+      module: "Erdos64Diam3"
+      status: "proved"
+      note: "Diameter at most 3 written as ∀ u v, G.edist u v ≤ 3."
+    - source: "Temeller, main theorem (diameter as G.ediam)"
+      lean: "Erdos64Diam3.exists_cycle_four_or_eight_of_ediam_le_three"
+      module: "Erdos64Diam3"
+      status: "proved"
+      note: "Diameter at most 3 written as G.ediam ≤ 3."
+    - source: "Temeller, main theorem (connected graph, G.diam)"
+      lean: "Erdos64Diam3.exists_cycle_four_or_eight_of_connected_diam_le_three"
+      module: "Erdos64Diam3"
+      status: "proved"
+      note: "Diameter at most 3 written as G.Connected ∧ G.diam ≤ 3."
+    - source: "Temeller, corollary for Erdős Problem #64 (G.ediam form)"
+      lean: "Erdos64Diam3.erdos_64_of_minDegree_ge_four_ediam_le_three"
+      module: "Erdos64Diam3"
+      status: "proved"
+      note: "A 4-cycle or 8-cycle is a cycle of length 2^k with k ≥ 2."
+    - source: "Temeller, corollary for Erdős Problem #64 (connected form)"
+      lean: "Erdos64Diam3.erdos_64_of_minDegree_ge_four_connected_diam_le_three"
+      module: "Erdos64Diam3"
+      status: "proved"
+      note: "As above, with G.Connected ∧ G.diam ≤ 3."
+
+acknowledgements: >-
+  Murat Can Temeller for the theorem and proof; Avery Carr for the diameter-2 result it extends;
+  Thomas F. Bloom's Erdős Problems database; the Mathlib community.
