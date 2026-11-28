@@ -6,6 +6,8 @@ A complete, machine-checked Lean 4 formalization of Murat Can Temeller's October
 
 This extends Avery Carr's diameter-2 theorem ([arXiv:2508.19302](https://arxiv.org/abs/2508.19302)) to diameter $\le 3$ for graphs with minimum degree at least $4$.
 
+**Registered on Palomar** as [PALOMAR-2026-11-28-000017](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000017) (commit `2fa0db3`), after `lake comparator` with Lean's kernel, NanoDa and con-ron and Palomar's automated review of the statements.
+
 ## Main Theorems (`Erdos64Diam3.lean`)
 
 ```lean
